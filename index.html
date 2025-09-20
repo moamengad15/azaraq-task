@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Task</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Harmattan&display=swap" 
+    rel="stylesheet"
+    >
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+  *   {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: "Harmattan", sans-serif;
+  }
+  .font-harmattan {
+    font-family: "Harmattan", sans-serif;
+  }
+  .font-amiri {
+    font-family: "Amiri", serif;
+  }
+</style>
+
+  </head>
+  <body class="font-harmattan bg-white text-gray-800">
+
+  <!-- Top bar with contact info and language options -->
+
+  <div class="bg-[#CE9461]">
+    <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row sm:justify-between items-start sm:items-center py-2 px-4 gap-2">
+    
+    <div class="flex flex-col sm:flex-row items-start sm:items-center text-black text-sm gap-2 sm:gap-3 w-full sm:w-auto">
+      <div class="flex items-center gap-1 sm:gap-3">
+        <i class="fa-solid fa-phone"></i>
+        <span>+966556754472</span>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-3">
+        <i class="fa-solid fa-envelope"></i>
+        <span>Support@salla.sa</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-start sm:items-center text-black text-sm gap-2 sm:gap-3 w-full sm:w-auto mt-2 sm:mt-0">
+      <div class="flex items-center gap-2">
+        <img src="https://flagcdn.com/w40/sa.png" alt="flag" class="w-5 h-4 object-cover" />
+        <a href="#" class="font-medium">العربية</a>
+      </div>
+      <a href="#" class="font-medium sm:ml-2">المفضلة</a>
+      <a href="#" class="font-medium sm:ml-2">سياسة الإستبدال أو الاسترجاع</a>
+      <a href="#" class="font-medium sm:ml-2">تواصل معنا</a>
+    </div>
+
+  </div>
+  </div>
+
+<!-- Main header with logo, navigation, and user/cart icons -->
+
+<header class="bg-white shadow-sm font-harmattan relative">
+  <div class="max-w-[1200px] mx-auto flex items-center justify-between py-4 px-4 relative">
+
+    <!-- Hamburger + Nav container -->
+    <div class="flex items-center gap-6 relative">
+      <!-- Hamburger icon -->
+      <span id="hamburger" class="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white cursor-pointer z-50">
+        <i class="fa-solid fa-bars"></i>
+      </span>
+
+      <!-- Navigation links -->
+      <nav id="mainNav"
+  class="hidden sm:absolute sm:top-full sm:right-0 sm:w-[80%] sm:bg-white sm:flex-col sm:gap-3 sm:p-6 sm:my-4 sm:mr-4 sm:rounded-xl sm:shadow-md
+        md:static md:flex md:flex-row md:gap-6 md:p-0 md:m-0 md:rounded-none md:shadow-none
+        z-50 transition-all duration-300 ease-in-out sm:gap-6">
+  <a href="#home" class="text-black hover:border-b-2 hover:border-[#CE9461] pb-1 transition py-2">الرئيسية</a>
+  <a href="#blog" class="text-black hover:border-b-2 hover:border-[#CE9461] pb-1 transition py-2">المدونة</a>
+  <a href="#offers" class="text-black hover:border-b-2 hover:border-[#CE9461] pb-1 transition py-2">تخفيضات</a>
+</nav>
+
+    </div>
+
+    <!-- Logo -->
+    <div class="flex flex-col items-center justify-center z-50">
+      <div class="flex items-center gap-4">
+        <div class="flex flex-col items-center gap-0.5">
+          <span class="text-3xl font-bold uppercase mt-1" id="glimmerText">Glimmer</span>
+          <div class="flex items-center w-[12ch]">
+            <span class="flex-1 h-[1px] bg-gray-400"></span>
+            <span class="text-base font-semibold tracking-wide text-[#CE9461]">Jewelry</span>
+            <span class="flex-1 h-[1px] bg-gray-400"></span>
+          </div>
+        </div>
+        <i class="fa-regular fa-gem text-[#CE9461] text-6xl"></i>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex items-center gap-3 text-gray-700 text-lg">
+      <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-[#CE9461]">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-[#CE9461] hidden sm:hidden md:flex">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-[#CE9461] hidden sm:hidden md:flex">
+        <i class="fa-regular fa-user"></i>
+      </button>
+      <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-[#CE9461] relative">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="absolute top-0 right-0 bg-[#000] text-white text-xs rounded-full px-1">1</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+
+<!-- Hero section with main product image and featured content -->
+
+
+<section id="home" class="relative bg-[#1E3231] text-white overflow-hidden font-sans">
+  <div class="relative z-20 grid grid-cols-1 md:grid-cols-6 items-center px-6 md:px-16 py-16 gap-10">
+
+    <div class="relative flex justify-center md:justify-start order-1 md:col-span-2">
+      <div class="relative flex items-center justify-center w-[260px] sm:w-[300px] md:w-[360px] lg:w-[400px] h-[380px] sm:h-[440px] md:h-[500px] lg:h-[560px]">
+        <div class="absolute top-0 -right-3 sm:-right-4 w-[260px] sm:w-[300px] md:w-[360px] lg:w-[400px]
+                    h-[360px] sm:h-[420px] md:h-[480px] lg:h-[540px]
+                    rounded-t-[180px] sm:rounded-t-[200px] rounded-b-none border-2 border-white z-10">
+        </div>
+        <div class="relative w-full h-full overflow-hidden border border-white 
+                    rounded-t-[180px] sm:rounded-t-[200px] rounded-b-none shadow-lg z-20">
+          <img src="images/img746.jpg" alt="main" class="w-full h-full object-cover" />
+        </div>
+        <span class="absolute -top-3 sm:-top-4 right-[90px] sm:right-[100px] text-white text-3xl z-30">✦</span>
+      </div>
+    </div>
+
+    <div class="space-y-6 text-center md:text-right order-2 md:col-span-3">
+      <p class="text-[#CE9461] font-semibold text-base md:text-lg">تألقي بأناقة لا تُنسى</p>
+      <h1 class="font-bold leading-snug text-3xl md:text-4xl" style="font-family:'Amiri',serif;word-spacing:12px;">
+        اكتشفي سحر <span class="bg-[#f5f0e6] text-black px-4">المجوهرات</span> التي<br/>
+        <span class="block mt-4">تعكس أنوثتك</span>
+      </h1>
+      <p class="text-gray-200 leading-relaxed max-w-2xl mx-auto md:mx-0 text-sm md:text-base">
+        استمتعي بتجربة تسوق فريدة تضم تشكيلات مذهلة من المجوهرات الراقية،
+        حيث كل قطعة مصممة لتبرز جمالك وتضيف لمسة من السحر إلى كل لحظة في حياتك.
+      </p>
+      <a href="#"
+        class="inline-flex items-center gap-3 border border-white px-6 py-3 rounded-full hover:bg-white hover:text-[#1E3231] transition text-sm md:text-base text-[#CE9461]">
+        اكتشف المزيد
+        <span class="w-7 h-7 flex items-center justify-center border border-white rounded-full bg-[#f5f0e6]">
+          <span class="transform rotate-[135deg] inline-block">➜</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="flex flex-col items-center md:items-end justify-between h-[460px] order-3 md:col-span-1 gap-6">
+      <div class="relative w-28 h-28">
+        <span class="absolute -top-2 -left-2 w-28 h-28 border-2 border-white rounded-tr-[40px]"></span>
+        <div class="w-full h-full overflow-hidden rounded-tr-[40px] shadow-md">
+          <img src="images/img767.jpg" alt="small top" class="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div class="w-28 h-28 overflow-hidden border border-white rounded-tl-[40px]">
+        <img src="images/img947.jpg" alt="small bottom" class="w-full h-full object-cover" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Special offers section -->
+  <section id="offers" class="bg-[#f5f0e6]">
+  <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center justify-center">
+
+    <div class="flex flex-col items-center gap-4">
+      <h2 class="text-2xl md:text-2xl font-bold text-center">عروض لا تفوتك!</h2>
+      <p class="text-gray-600 text-sm md:text-base text-center">لكل مناسبة، لدينا المجوهرات التي صنعتها لا تُنسى</p>
+      
+      <div class="relative bg-white rounded-xl shadow p-6 flex flex-col items-center text-center gap-4 mx-auto">
+        <a href="رابط-الأيقونة-اليمنى" class="absolute right-[-30px] top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#c9a173] text-2xl">
+          <i class="fa-solid fa-circle-play"></i>
+        </a>
+
+        <a href="رابط-الأيقونة-اليسرى" class="absolute left-[-30px] top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#c9a173] text-2xl rotate-180">
+          <i class="fa-solid fa-circle-play"></i>
+        </a>
+
+        <div class="bg-gray-200 h-[120px] w-[120px] md:h-[120px] md:w-[120px] rounded-xl flex items-center justify-center">
+          <span class="text-gray-500">
+            <img src="images/img140.jpg" alt="">
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-black text-base md:text-lg">حلق ذهبي دائري</h3>
+          <div class="flex items-center justify-center text-yellow-400 text-sm md:text-base">★★★★★</div>
+        </div>
+
+        <p class="text-lg md:text-lg font-bold text-[#B70404]">
+          500 ر.س <span class="line-through text-gray-400 text-sm">650 ر.س</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="relative rounded-2xl overflow-hidden mx-auto w-full">
+      <img src="./images/img133.jpg" alt="" class="w-full h-full object-cover">
+
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-4">
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 flex items-center justify-center rounded-lg shadow-lg bg-[#FFFFFF26] backdrop-blur-[5.12px] text-xl font-bold">04</div>
+          <span class="text-white text-xs md:text-sm mt-1">ثانية</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 flex items-center justify-center rounded-lg shadow-lg bg-[#FFFFFF26] backdrop-blur-[5.12px] text-xl font-bold">30</div>
+          <span class="text-white text-xs md:text-sm mt-1">دقيقة</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 flex items-center justify-center rounded-lg shadow-lg bg-[#FFFFFF26] backdrop-blur-[5.12px] text-xl font-bold">06</div>
+          <span class="text-white text-xs md:text-sm mt-1">ساعة</span>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 flex items-center justify-center rounded-lg shadow-lg bg-[#FFFFFF26] backdrop-blur-[5.12px] text-xl font-bold">08</div>
+          <span class="text-white text-xs md:text-sm mt-1">يوم</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+
+<!-- Latest products section -->
+
+  <section class="max-w-6xl mx-auto px-6 py-10">
+
+  <div class="flex items-center justify-center mb-6">
+    <div class="flex items-center w-full">
+      <div class="flex-grow border-t border-gray-300"></div>
+      <span class="px-4 text-xl font-bold text-gray-800">أحدث المنتجات</span>
+      <div class="flex-grow border-t border-gray-300"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+
+    <div class="bg-[#f5f0e6] rounded-xl shadow p-4 flex flex-col gap-3">
+      <div class="relative w-full">
+        <img src="images/img937.jpg" alt="اكسسوارات شعر" class="h-[200px] w-full object-cover rounded-lg">
+        <button class="absolute top-2 left-2 text-gray-500 hover:text-red-500">
+          <i class="fa-sharp fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#f5f0e6]">اكسسوارات شعر</h4>
+        <div class="flex items-center gap-2">
+          <h4 class="text-black text-lg font-semibold">اكسسوار باللون الدهبي</h4>
+          <div class="flex text-yellow-400 text-base">★★★★★</div>
+        </div>
+      </div>
+      <p class="text-lg font-bold text-gray-800 mt-1">
+        500 ر.س <span class="text-red-500 line-through text-base ml-2">650 ر.س</span>
+      </p>
+    </div>
+
+    <div class="bg-[#f5f0e6] rounded-xl shadow p-4 flex flex-col gap-3">
+      <div class="relative w-full">
+        <img src="images/img968.jpg" alt="أسورة" class="h-[200px] w-full object-cover rounded-lg">
+        <button class="absolute top-2 left-2 text-gray-500 hover:text-red-500">
+          <i class="fa-sharp fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#f5f0e6]">العقود</h4>
+        <div class="flex items-center gap-2">
+          <h4 class="text-black text-lg font-semibold">عقد انيق</h4>
+          <div class="flex text-yellow-400 text-base">★★★★★</div>
+        </div>
+      </div>
+      <p class="text-lg font-bold text-gray-800 mt-1">
+        500 ر.س <span class="text-red-500 line-through text-base ml-2">650 ر.س</span>
+      </p>
+    </div>
+
+    <div class="bg-[#f5f0e6] rounded-xl shadow p-4 flex flex-col gap-3">
+      <div class="relative w-full">
+        <img src="images/img1010.jpg" alt="اساور" class="h-[200px] w-full object-cover rounded-lg">
+        <button class="absolute top-2 left-2 text-gray-500 hover:text-red-500">
+          <i class="fa-sharp fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#f5f0e6]">اساور انسيال</h4>
+        <div class="flex items-center gap-2">
+          <h4 class="text-black text-lg font-semibold">اسوره جنزير</h4>
+          <div class="flex text-yellow-400 text-base">★★★★★</div>
+        </div>
+      </div>
+      <p class="text-lg font-bold text-gray-800 mt-1">
+        500 ر.س <span class="text-red-500 line-through text-base ml-2">650 ر.س</span>
+      </p>
+    </div>
+
+    <div class="bg-[#f5f0e6] rounded-xl shadow p-4 flex flex-col gap-3">
+      <div class="relative w-full">
+        <img src="images/img987.jpg" alt="الخواتم" class="h-[200px] w-full object-cover rounded-lg">
+        <button class="absolute top-2 left-2 text-gray-500 hover:text-red-500">
+          <i class="fa-sharp fa-regular fa-heart"></i>
+        </button>
+      </div>
+      <div>
+        <h4 class="font-bold text-[#CE9461]">الخواتم</h4>
+        <div class="flex items-center gap-2">
+          <h4 class="text-black text-lg font-semibold">خاتم خطبه انيق</h4>
+          <div class="flex text-yellow-400 text-base">★★★★★</div>
+        </div>
+      </div>
+      <p class="text-lg font-bold text-gray-800 mt-1">
+        500 ر.س <span class="text-red-500 line-through text-base ml-2">650 ر.س</span>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="mt-10 w-full text-3xl leading-relaxed text-gray-800" dir="rtl">
+    <p class="w-full text-justify [text-align-last:justify]">
+      يعد جليمز وجهتك المثالية للفخامة والجمال
+      <img src="images/img951.jpg" alt="صورة"
+           class="inline-block w-16 h-16 rounded-full object-cover mx-2 align-middle rotate-3">
+      نقدم مجموعة متنوعة من القطع الراقية
+      <img src="images/img947.jpg" alt="صورة"
+           class="inline-block w-16 h-16 rounded-full object-cover mx-2 align-middle -rotate-3">
+      التي تجمع بين التصميم العصري والتقليدي
+      <img src="images/img920.jpg" alt="صورة"
+           class="inline-block w-16 h-16 rounded-full object-cover mx-2 align-middle rotate-3">
+      كل قطعة تُبرز الأناقة وتعكس ذوقك الفريد
+      <img src="images/img993.jpg" alt="صورة"
+           class="inline-block w-16 h-16 rounded-full object-cover mx-2 align-middle -rotate-3">
+      مما يجعلها مثالية لكل مناسبة.
+    </p>
+  </div>
+
+  </section>
+
+<!-- Featured categories section -->
+
+  <section class="bg-[#1E3231] py-20 px-6 md:px-12 text-white relative overflow-hidden">
+  <div class="max-w-7xl mx-auto text-center relative z-10">
+    <p class="text-sm md:text-base text-gray-300 mb-4">
+      لكل مناسبة، لدينا المجوهرات التي صنعتها لا تُنسى
+    </p>
+    <h2 class="text-2xl md:text-4xl font-bold mb-12 md:mb-20">تسوقي أحدث الأقسام</h2>
+
+    <!-- الأقسام -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:justify-center lg:items-start gap-6 lg:gap-8">
+      
+      <div class="relative bg-white/10 rounded-2xl overflow-hidden transform lg:skew-y-[-6deg] lg:scale-95 w-full lg:w-[22%] h-72 sm:h-80 lg:h-96">
+        <img src="images/img1932.jpg" alt="الاساور" class="w-full h-full object-cover">
+        <div class="absolute bottom-6 right-0 left-0 text-center transform lg:skew-y-[6deg] lg:rotate-[3deg]">
+          <h4 class="font-bold text-lg">الاساور (33 قطعه)</h4>
+          <p class="text-sm underline">تسوق الآن</p>
+        </div>
+      </div>
+
+      <div class="relative bg-white/10 rounded-2xl overflow-hidden transform lg:skew-y-[-6deg] w-full lg:w-[22%] h-80 sm:h-[420px] lg:h-[480px]">
+        <img src="images/img890.jpg" alt="الحلقان" class="w-full h-full object-cover">
+        <div class="absolute bottom-6 right-0 left-0 text-center transform lg:skew-y-[6deg] lg:rotate-[3deg]">
+          <h4 class="font-bold text-lg">الحلقان (33 قطعه)</h4>
+          <p class="text-sm underline">تسوق الآن</p>
+        </div>
+      </div>
+
+      <div class="relative bg-white/10 rounded-2xl overflow-hidden transform lg:translate-y-36 lg:scale-110 z-10 w-full lg:w-[24%] h-[340px] sm:h-[460px] lg:h-[500px]">
+        <img src="images/img894.jpg" alt="الأقراط" class="w-full h-full object-cover">
+        <div class="absolute bottom-6 right-0 left-0 text-center">
+          <h4 class="font-bold text-lg">الاطقم (33 قطعه)</h4>
+          <p class="text-sm underline">تسوق الآن</p>
+        </div>
+      </div>
+
+      <div class="relative bg-white/10 rounded-2xl overflow-hidden transform lg:skew-y-[6deg] w-full lg:w-[22%] h-80 sm:h-[420px] lg:h-[480px]">
+        <img src="images/img886.jpg" alt="العقود" class="w-full h-full object-cover">
+        <div class="absolute bottom-6 right-0 left-0 text-center transform lg:skew-y-[-6deg] lg:rotate-[-6deg]">
+          <h4 class="font-bold text-lg">العقود (33 قطعه)</h4>
+          <p class="text-sm underline">تسوق الآن</p>
+        </div>
+      </div>
+
+      <div class="relative bg-white/10 rounded-2xl overflow-hidden transform lg:skew-y-[6deg] lg:scale-95 w-full lg:w-[22%] h-72 sm:h-80 lg:h-96">
+        <img src="images/img1924.jpg" alt="الساعات" class="w-full h-full object-cover">
+        <div class="absolute bottom-6 right-0 left-0 text-center transform lg:skew-y-[-6deg] lg:rotate-[-6deg]">
+          <h4 class="font-bold text-lg">الساعات (33 قطعه)</h4>
+          <p class="text-sm underline">تسوق الآن</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </section>
+
+
+
+  <!-- Customer testimonials section -->
+
+  <section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center md:items-start gap-8 px-6 relative">
+
+    <div class="relative z-10 flex-shrink-0 w-full md:w-1/2">
+      <img
+        src="images/img943.jpg"
+        alt="bracelet"
+        class="rounded-t-[200px] object-cover shadow-md w-full max-w-md mx-auto"
+      />
+    </div>
+
+    <div class="space-y-6 w-full md:w-1/2 mt-6 md:mt-0">
+      <p class="text-gray-500 text-center md:text-right">تجارب عملائنا المميزة</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-800 text-center md:text-right">
+        آراء حقيقية تشهد على تميز خدمتنا
+      </h2>
+
+      <div class="bg-[#1E3231] text-white rounded-lg p-6 md:p-8 relative">
+        <span class="absolute top-4 right-6 text-3xl md:text-4xl text-[#d4a373]">”</span>
+        <p class="leading-relaxed text-sm md:text-base text-center md:text-right">
+          لقد كانت تجربتي في هذا المتجر رائعة! التصاميم مذهلة والجودة لا تُضاهى،
+          كنت أبحث عن هدية مميزة، وساعدني فريق العمل بشكل رائع في اختيار القطعة
+          المثالية. كل قطعة مجوهرات كانت مليئة بالأناقة والتفاصيل الدقيقة. خدمة
+          العملاء كانت ممتازة أيضًا، جعلوني أشعر وكأنني في منزلي. بالتأكيد سأعود
+          للشراء من هنا مرة أخرى.
+        </p>
+        <span class="absolute bottom-4 left-6 text-3xl md:text-4xl text-[#d4a373]">“</span>
+
+        <div class="flex items-center gap-4 mt-6 justify-center md:justify-start">
+          <img
+            src="https://randomuser.me/api/portraits/women/68.jpg"
+            alt="customer"
+            class="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-white object-cover"
+          />
+          <div class="text-center md:text-right">
+            <h3 class="text-[#f6c28b] font-semibold">منا شفيق</h3>
+            <p class="text-xs md:text-sm text-gray-300">رائدة أعمال</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center md:justify-start gap-2 pt-4 w-full mx-auto">
+        <span class="text-xs md:text-sm font-medium text-gray-500">01</span>
+        <div class="flex items-center gap-1">
+          <span class="h-[4px] md:h-[5px] w-8 md:w-10 bg-[#d4a373] rounded"></span>
+          <span class="h-[4px] md:h-[5px] w-8 md:w-10 bg-gray-300 rounded"></span>
+          <span class="h-[4px] md:h-[5px] w-8 md:w-10 bg-gray-300 rounded"></span>
+          <span class="h-[4px] md:h-[5px] w-8 md:w-10 bg-gray-300 rounded"></span>
+          <span class="h-[4px] md:h-[5px] w-8 md:w-10 bg-gray-300 rounded"></span>
+          <span class="text-xs md:text-sm font-medium text-gray-500">05</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </section>
+
+
+
+<!-- Latest blog/articles section -->
+
+  <section id="blog" class="max-w-6xl mx-auto px-4 md:px-6 py-12">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
+
+    <div class="md:col-span-1 flex flex-col justify-start space-y-4 text-center md:text-right mb-6 md:mb-0">
+      <h3 class="text-2xl font-bold">أحدث المقالات</h3>
+      <p class="text-3xl md:text-4xl font-bold leading-snug">اكتشف أحدث</p>
+      <p class="text-3xl md:text-4xl font-bold leading-snug">الصيحات</p>
+    </div>
+
+    <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <div class="bg-white shadow rounded-xl overflow-hidden">
+        <div class="h-[220px] bg-gray-200">
+          <img src="images/img849.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <p class="text-xs flex items-center gap-3 mb-2 text-yellow-600 font-medium">
+            <span class="flex items-center gap-1">
+              <i class="fas fa-calendar-alt"></i>
+              2025 يناير
+            </span>
+            <span class="flex items-center gap-1">
+              <i class="fas fa-user-shield"></i>
+              Admin
+            </span>
+          </p>
+          <h4 class="font-bold text-gray-800 mb-2">احدث صيحات المجوهرات لعام 2025</h4>
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            في هذا المقال، نستعرض احدث صيحات المجوهرات التي ظهرت في عام 2025، من الألوان الجريئه الي التصاميم الفريده التي تجعل كل قطعه فريدة من نوعها.
+          </p>
+          <a href="#" class="text-yellow-600 font-bold text-sm border-b-0 hover:border-b-2 hover:border-yellow-600 inline-block">
+            عرض المقالة
+          </a>
+
+        </div>
+      </div>
+
+      <div class="bg-white shadow rounded-xl overflow-hidden">
+        <div class="h-[220px] bg-gray-200">
+          <img src="images/img833.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <p class="text-xs flex items-center gap-3 mb-2 text-yellow-600 font-medium">
+            <span class="flex items-center gap-1">
+              <i class="fas fa-calendar-alt"></i>
+              2025 يناير
+            </span>
+            <span class="flex items-center gap-1">
+              <i class="fas fa-user-shield"></i>
+              Admin
+            </span>
+          </p>
+          <h4 class="font-bold text-gray-800 mb-2">احدث صيحات المجوهرات لعام 2025</h4>
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            في هذا المقال، نستعرض احدث صيحات المجوهرات التي ظهرت في عام 2025، من الألوان الجريئه الي التصاميم الفريده التي تجعل كل قطعه فريدة من نوعها.
+          </p>
+          <a href="#" class="text-yellow-600 font-bold text-sm border-b-0 hover:border-b-2 hover:border-yellow-600 inline-block">
+            عرض المقالة
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white shadow rounded-xl overflow-hidden">
+        <div class="h-[220px] bg-gray-200">
+          <img src="images/img840.jpg" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-4">
+          <p class="text-xs flex items-center gap-3 mb-2 text-yellow-600 font-medium">
+            <span class="flex items-center gap-1">
+              <i class="fas fa-calendar-alt"></i>
+              2025 يناير
+            </span>
+            <span class="flex items-center gap-1">
+              <i class="fas fa-user-shield"></i>
+              Admin
+            </span>
+          </p>
+          <h4 class="font-bold text-gray-800 mb-2">احدث صيحات المجوهرات لعام 2025</h4>
+          <p class="text-sm text-gray-600 leading-relaxed mb-3">
+            في هذا المقال، نستعرض احدث صيحات المجوهرات التي ظهرت في عام 2025، من الألوان الجريئه الي التصاميم الفريده التي تجعل كل قطعه فريدة من نوعها.
+          </p>
+          <a href="#" class="text-yellow-600 font-bold text-sm border-b-0 hover:border-b-2 hover:border-yellow-600 inline-block">
+            عرض المقالة
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  </section>
+
+
+<!-- Decorative image/article section -->
+
+  <article>
+      <div class="my-12">
+        <img src="images/Group 1618873432.png" alt="ديكور" class="w-full h-auto object-cover" />
+      </div>
+  </article>
+
+  <!-- FAQ section -->
+
+  <section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-10 items-center">
+
+  <!-- النص -->
+  <div class="order-1 md:order-1">
+    <h2 class="text-xl font-bold mb-4 text-gray-800">
+      ما هي المواد المستخدمة في صنع المجوهرات؟
+    </h2>
+    <p class="text-gray-600 mb-6 leading-relaxed">
+      يتم استخدام مجموعة متنوعة من المواد مثل الذهب، الفضة، الياقوت، والألماس، 
+      بأعلى درجات الجودة.
+    </p>
+
+    <div class="space-y-4">
+      <div class="flex justify-between items-center border-b pb-2 cursor-pointer">
+        <span class="text-[#c9a173] font-medium">هل يمكنني تنظيف المجوهرات؟</span>
+        <span class="text-[#c9a173] text-xl">+</span>
+      </div>
+      <div class="flex justify-between items-center border-b pb-2 cursor-pointer">
+        <span class="text-[#c9a173] font-medium">كيف يمكنني اختيار الحجم المناسب للخاتم؟</span>
+        <span class="text-[#c9a173] text-xl">+</span>
+      </div>
+      <div class="flex justify-between items-center border-b pb-2 cursor-pointer">
+        <span class="text-[#c9a173] font-medium">ما هي سياسات الشحن والإرجاع؟</span>
+        <span class="text-[#c9a173] text-xl">+</span>
+      </div>
+      <div class="flex justify-between items-center border-b pb-2 cursor-pointer">
+        <span class="text-[#c9a173] font-medium">هل يمكنني إعادة أو استبدال المجوهرات؟</span>
+        <span class="text-[#c9a173] text-xl">+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- الصورة -->
+  <div class="bg-gray-200 h-[400px] w-[300px] flex items-center justify-center order-2 md:order-2 
+              rounded-t-full overflow-hidden mt-10 mx-auto">
+    <img src="images/img813.jpg" alt="" class="w-full h-full object-cover">
+  </div>
+
+  </section>
+
+
+  <!-- Highlighted features/products section -->
+
+  <section class="relative mx-auto max-w-6xl mt-20">
+  <div class="relative bg-[#a46c4c] text-white overflow-hidden rounded-xl z-10">
+    <div class="absolute inset-0 bg-[url('images/img806.jpg')] bg-cover bg-center opacity-30 rounded-xl"></div>
+
+    <div class="relative z-20 md:ml-72 py-14 px-8 md:px-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-right">
+
+        <div class="flex items-center gap-3 justify-start">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-white text-[#a46c4c]">
+            <i class="fas fa-gem text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">منتجات مميزة</h3>
+            <p class="text-[11px]">مشغولات آمنة لأقساط تصل إلى 12 شهر</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-start">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-white text-[#a46c4c]">
+            <i class="fas fa-lock text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">مدفوعات آمنة</h3>
+            <p class="text-[11px]">مدفوعات آمنة لأقساط تصل إلى 12 شهر</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-start">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-white text-[#a46c4c]">
+            <i class="fas fa-truck-fast text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">شحن سريع</h3>
+            <p class="text-[11px]">شحن سريع لأقساط تصل إلى 12 شهر</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 justify-start">
+          <div class="w-11 h-11 flex items-center justify-center rounded-full bg-white text-[#a46c4c]">
+            <i class="fas fa-headset text-lg"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm">خدمة 24/7</h3>
+            <p class="text-[11px]">خدمة عملاء لأقساط تصل إلى 12 شهر</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute left-0 -top-32 z-30">
+    <img src="images/img731-removebg-preview.png" alt="منتج" 
+        class="w-64 md:w-80 lg:w-96 drop-shadow-2xl scale-x-[-1]">
+  </div>
+  </section>
+
+  <!-- Footer with links, contact info, and newsletter subscription -->
+
+
+
+
+  <footer class="bg-[#1E3231] text-white mt-16 py-12 px-6">
+  <div class="max-w-[90%] sm:max-w-[85%] md:max-w-[80%] lg:max-w-[75%] mx-auto">
+
+    <!-- الأعمدة -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-right">
+
+      <div class="space-y-2">
+        <h3 class="flex flex-row align-items-start gap-3 font-bold text-xl mb-4 justify-content-start">
+          <!-- النصوص -->
+          <div>
+            <span class="text-3xl font-bold uppercase">Glimmer</span>
+            <div class="flex items-center w-[12ch] justify-center">
+              <span class="flex-1 h-[1px] bg-gray-400"></span>
+              <span class="text-base font-semibold tracking-wide text-[#d9a46d] mx-2">Jewelry</span>
+              <span class="flex-1 h-[1px] bg-gray-400"></span>
+            </div>
+            <p class="text-sm mt-2 leading-relaxed">
+              مرحبا بكم في جليمر ، وجهتكم المثاليه في عالم المجوهرات الفاخره!
+              نحن نقدم مجموعه متنوعه من التصميمات الفريده التي تجمع بين الاناقه والجوده،
+              سواء كنت تبحث عن خاتم مميز او قلادة رائعه او اساور انيقه،
+              لدينا كل ما يلبي ذوقك الرفيع.
+            </p>
+          </div>
+          <i class="fa-regular fa-gem text-[#d9a46d] text-6xl mt-1 translate-x-48"></i>
+        </h3>
+      </div>
+
+      <div class="space-y-2 px-0 md:px-12">
+        <h3 class="font-bold mb-4">حسابي</h3>
+        <p>حسابي</p>
+        <p>طلباتي</p>
+        <p>سلة المشتريات</p>
+        <p>المفضلة</p>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-bold mb-4">روابط مهمة</h3>
+        <p>من نحن</p>
+        <p>سياسة الخصوصية</p>
+        <p>الشروط والأحكام</p>
+        <p>الدعم الفني</p>
+      </div>
+
+      <div class="flex flex-col justify-between">
+        <div class="space-y-2">
+          <h3 class="font-bold mb-4">تواصل معنا</h3>
+          <p><i class="fa-solid fa-mobile ml-2"></i>009612345678932</p>
+          <p><i class="fa-solid fa-phone ml-2"></i>009612345678932</p>
+          <p><i class="fa-solid fa-envelope ml-2"></i>https://salla.sa</p>
+        </div>
+
+        <div class="w-full flex">
+          <div class="flex mt-6 text-2xl md:text-3xl ml-auto gap-4 text-[#f5efe6]">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-square-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-snapchat"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- النشرة -->
+    <div class="bg-[#f5efe6] text-black rounded-xl mt-10 p-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <h4 class="font-bold whitespace-nowrap text-center md:text-right">
+          اشترك في النشرة البريدية ليصلك كل جديد!
+        </h4>
+        <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto flex-1">
+          <input type="email" placeholder="ادخل بريدك الإلكتروني"
+                class="px-4 py-2 rounded-lg border flex-1 min-w-[220px]">
+          <button class="bg-[#1E3231] text-white px-6 py-2 rounded-lg whitespace-nowrap">
+            اشترك
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الحقوق -->
+    <div class="mt-6 flex flex-col md:flex-row justify-between items-center text-sm text-gray-300">
+      <p>الرقم الضريبي: 1234567890</p>
+      <p class="text-center flex-1">جميع الحقوق محفوظة لدى غليمر</p>
+      <div class="flex gap-4 mt-4 md:mt-0">
+        <img src="images/img739.jpg" alt="Mada" class="h-6 w-auto object-contain">
+        <img src="images/img96.jpg" alt="PayPal" class="h-6 w-auto object-contain">
+        <img src="images/img92.jpg" alt="MasterCard" class="h-6 w-auto object-contain">
+        <img src="images/img88.jpg" alt="Visa" class="h-6 w-auto object-contain">
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+
+
+
+
+
+
+<script src="js/script.js"></script>
+
+
+</body>
+</html>
+
+
+
+
